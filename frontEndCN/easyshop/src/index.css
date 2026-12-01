@@ -1,1 +1,42 @@
+/* Basic page styles */
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2937;
+  background-color: white;
+  font-synthesis: none;
+  line-height: 1.5;
+}
 
+/* Include padding and borders in element sizes */
+* {
+  box-sizing: border-box;
+}
+
+/* Remove default page margin */
+body {
+  margin: 0;
+}
+
+/* Remove default margins from headings and paragraphs */
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+/* Use the page font in form elements */
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+/* Show an outline when navigating with the keyboard */
+:focus-visible {
+  outline: 2px solid #1d65cf;
+  outline-offset: 3px;
+}

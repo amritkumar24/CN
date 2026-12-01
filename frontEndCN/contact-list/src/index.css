@@ -1,0 +1,33 @@
+/* Include padding and borders in an element's width and height */
+* {
+  box-sizing: border-box;
+}
+
+/* General page styles */
+body {
+  margin: 0;
+  min-width: 280px;
+  background-color: #f3f6fb;
+  color: #182842;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Remove the default margins from headings and text */
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+/* Use the page font for buttons and input fields */
+button,
+input {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}

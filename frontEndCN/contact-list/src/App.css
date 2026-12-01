@@ -1,0 +1,279 @@
+/* Main container */
+.container {
+  width: 90%;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+/* Header */
+.page-header {
+  background-color: #173e83;
+  color: white;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 36px 0;
+}
+
+.header-content h1 {
+  font-size: 40px;
+}
+
+.header-content p {
+  margin-top: 8px;
+  color: #e0eaff;
+}
+
+/* Common button styles */
+.button {
+  min-height: 42px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Show an outline when using the keyboard */
+.button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #3975df;
+  outline-offset: 2px;
+}
+
+/* Add and save buttons */
+.button-primary {
+  background-color: #2156b1;
+  color: white;
+}
+
+.button-primary:hover:not(:disabled) {
+  background-color: #18468e;
+}
+
+/* Add Contact button in the header */
+.page-header .button-primary {
+  flex-shrink: 0;
+  background-color: white;
+  color: #173e83;
+}
+
+.page-header .button-primary:hover:not(:disabled) {
+  background-color: #e6eeff;
+}
+
+.page-header .button-primary:focus-visible {
+  outline-color: white;
+}
+
+.page-header .button-primary span {
+  margin-right: 3px;
+  font-size: 16px;
+}
+
+/* Main content */
+.main-content {
+  padding: 28px 0 40px;
+}
+
+.list-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.list-heading h2,
+.contact-form h2 {
+  font-size: 23px;
+}
+
+.list-heading p {
+  color: #50617a;
+  font-size: 14px;
+}
+
+/* Contact card layout */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+/* Shared styles for cards and the form */
+.contact-card,
+.contact-form {
+  padding: 20px;
+  border: 1px solid #dce5f1;
+  border-radius: 12px;
+  background-color: white;
+  box-shadow: 0 2px 6px rgba(24, 40, 66, 0.05);
+}
+
+.contact-card {
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+
+/* Contact name and initials */
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e8edf5;
+}
+
+.card-heading h3 {
+  font-size: 17px;
+}
+
+.initials {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #e7efff;
+  color: #214d98;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Contact details */
+.contact-details {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 18px;
+  font-size: 14px;
+}
+
+.contact-details div {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  gap: 4px;
+}
+
+.contact-details dt {
+  color: #50617a;
+}
+
+/* Edit, delete, save, and cancel buttons */
+.card-actions,
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.card-actions {
+  margin-top: auto;
+}
+
+.button-edit {
+  border-color: #cbdcfa;
+  background-color: #eef4ff;
+  color: #214d98;
+}
+
+.button-edit:hover:not(:disabled) {
+  background-color: #dce9ff;
+}
+
+.button-delete {
+  border-color: #f0cfd1;
+  background-color: #fff2f3;
+  color: #942e39;
+}
+
+.button-delete:hover:not(:disabled) {
+  background-color: #ffe1e4;
+}
+
+/* Add and edit contact form */
+.contact-form {
+  margin-bottom: 24px;
+}
+
+.form-fields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 18px;
+  margin: 14px 0 18px;
+}
+
+.form-fields label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.form-fields input {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  margin-top: 5px;
+  padding: 8px 10px;
+  border: 1px solid #aebed6;
+  border-radius: 8px;
+  color: #182842;
+  font-size: 16px;
+  font-weight: normal;
+}
+
+/* Loading, empty-list, and error messages */
+.message {
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1px solid #dce5f1;
+  border-radius: 8px;
+  background-color: white;
+}
+
+.error {
+  color: #942e39;
+}
+
+.form-error {
+  margin-bottom: 12px;
+}
+
+/* Show two cards per row on medium-sized screens */
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Adjust the layout for mobile screens */
+@media (max-width: 580px) {
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 24px 0;
+  }
+
+  .header-content h1 {
+    font-size: 32px;
+  }
+
+  .contact-grid,
+  .form-fields {
+    grid-template-columns: 1fr;
+  }
+}

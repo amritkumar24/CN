@@ -1,0 +1,164 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "title": "Apple AirPods",
+      "price": 129.99,
+      "description": "Wireless earbuds with a charging case for music and calls.",
+      "category": "Electronics",
+      "image": "images/product-1.webp"
+    },
+    {
+      "id": 2,
+      "title": "Blue and Black Check Shirt",
+      "price": 24.99,
+      "description": "A long-sleeve checked shirt for everyday wear.",
+      "category": "Clothing",
+      "image": "images/product-2.webp"
+    },
+    {
+      "id": 3,
+      "title": "Puma Future Rider Trainers",
+      "price": 74.99,
+      "description": "Lightweight lace-up trainers with a cushioned sole.",
+      "category": "Shoes",
+      "image": "images/product-3.webp"
+    },
+    {
+      "id": 4,
+      "title": "White Faux Leather Backpack",
+      "price": 42.5,
+      "description": "A compact backpack with a front zip pocket and adjustable straps.",
+      "category": "Accessories",
+      "image": "images/product-4.webp"
+    },
+    {
+      "id": 5,
+      "title": "Amazon Echo Plus",
+      "price": 99.99,
+      "description": "A smart speaker for playing music and controlling compatible home devices.",
+      "category": "Electronics",
+      "image": "images/product-5.webp"
+    },
+    {
+      "id": 6,
+      "title": "Short Sleeve Shirt",
+      "price": 19.99,
+      "description": "A short-sleeve button-up shirt for warm weather.",
+      "category": "Clothing",
+      "image": "images/product-6.webp"
+    },
+    {
+      "id": 7,
+      "title": "Nike Air Jordan 1",
+      "price": 119.99,
+      "description": "Red and black high-top sneakers with a rubber outsole.",
+      "category": "Shoes",
+      "image": "images/product-7.webp"
+    },
+    {
+      "id": 8,
+      "title": "Black Sunglasses",
+      "price": 15.99,
+      "description": "Black sunglasses with a simple frame for everyday use.",
+      "category": "Accessories",
+      "image": "images/product-8.webp"
+    },
+    {
+      "id": 9,
+      "title": "Wireless Charging Pad",
+      "price": 27.99,
+      "description": "A flat charging pad for compatible wireless charging devices.",
+      "category": "Electronics",
+      "image": "images/product-9.webp"
+    },
+    {
+      "id": 10,
+      "title": "Black Evening Gown",
+      "price": 69.99,
+      "description": "A long black dress for formal occasions.",
+      "category": "Clothing",
+      "image": "images/product-10.webp"
+    },
+    {
+      "id": 11,
+      "title": "Off-White and Red Sneakers",
+      "price": 54.99,
+      "description": "Casual low-top sneakers with red accents.",
+      "category": "Shoes",
+      "image": "images/product-11.webp"
+    },
+    {
+      "id": 12,
+      "title": "Brown Leather Strap Watch",
+      "price": 49.99,
+      "description": "An analog watch with a brown leather strap and round dial.",
+      "category": "Accessories",
+      "image": "images/product-12.webp"
+    },
+    {
+      "id": 13,
+      "title": "Apple HomePod Mini",
+      "price": 89.99,
+      "description": "A compact smart speaker with a mesh cover.",
+      "category": "Electronics",
+      "image": "images/product-13.webp"
+    },
+    {
+      "id": 14,
+      "title": "Plaid Button-Up Shirt",
+      "price": 29.99,
+      "description": "A casual plaid shirt with a button front and long sleeves.",
+      "category": "Clothing",
+      "image": "images/product-14.webp"
+    },
+    {
+      "id": 15,
+      "title": "Black and Brown Slides",
+      "price": 22.99,
+      "description": "Slip-on sandals with wide straps for casual wear.",
+      "category": "Shoes",
+      "image": "images/product-15.webp"
+    },
+    {
+      "id": 16,
+      "title": "Blue Handbag",
+      "price": 39.99,
+      "description": "A blue handbag with top handles and room for everyday essentials.",
+      "category": "Accessories",
+      "image": "images/product-16.webp"
+    },
+    {
+      "id": 17,
+      "title": "Beats Flex Earphones",
+      "price": 59.99,
+      "description": "Wireless neckband earphones with magnetic earbuds.",
+      "category": "Electronics",
+      "image": "images/product-17.webp"
+    },
+    {
+      "id": 18,
+      "title": "Pea Green Dress",
+      "price": 44.99,
+      "description": "A green dress for casual outings.",
+      "category": "Clothing",
+      "image": "images/product-18.webp"
+    },
+    {
+      "id": 19,
+      "title": "Calvin Klein Heels",
+      "price": 64.99,
+      "description": "Heeled shoes for dressing up an evening outfit.",
+      "category": "Shoes",
+      "image": "images/product-19.webp"
+    },
+    {
+      "id": 20,
+      "title": "Heshe Leather Bag",
+      "price": 57.99,
+      "description": "A leather handbag with carry handles and a zip closure.",
+      "category": "Accessories",
+      "image": "images/product-20.webp"
+    }
+  ]
+}

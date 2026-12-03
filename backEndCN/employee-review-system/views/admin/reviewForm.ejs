@@ -1,0 +1,119 @@
+<%- include("../partials/header") %>
+
+<a class="back-link" href="/admin/reviews">
+  Back to performance reviews
+</a>
+
+<section class="card form-card">
+  <h1><%= title %></h1>
+
+  <!-- An employee is needed before creating a review -->
+  <% if (!review && employees.length === 0) { %>
+    <p class="empty">
+      Add an employee before creating a performance review.
+    </p>
+
+    <a class="button" href="/admin/employees/new">
+      Add employee
+    </a>
+
+  <% } else { %>
+    <%
+      const currentEmployee = String(values.employee || "");
+      let subjectLocked = false;
+      let formAction = "/admin/reviews/new";
+
+      if (review) {
+        formAction = "/admin/reviews/" + review.id + "/edit";
+
+        if (review.feedback.length > 0) {
+          subjectLocked = true;
+        }
+      }
+    %>
+
+    <form method="post" action="<%= formAction %>" class="form">
+      <%- include("../partials/token") %>
+
+      <label for="employee">Employee being reviewed</label>
+
+      <!-- Lock the employee selection after feedback has been submitted -->
+      <select
+        id="employee"
+        name="employee"
+        <% if (subjectLocked) { %>
+          disabled
+          aria-describedby="subject-help"
+        <% } %>
+        required
+      >
+        <%
+          let currentEmployeeAvailable = false;
+
+          if (review) {
+            currentEmployeeAvailable = employees.some((employee) => {
+              return employee.id === String(review.employee);
+            });
+          }
+        %>
+
+        <% if (review && !currentEmployeeAvailable) { %>
+          <option
+            value="<%= review.employee %>"
+            <%= currentEmployee === String(review.employee) ? "selected" : "" %>
+          >
+            Keep current employee
+          </option>
+        <% } else { %>
+          <option value="">Select an employee</option>
+        <% } %>
+
+        <!-- Show the available employees -->
+        <% employees.forEach((employee) => { %>
+          <option
+            value="<%= employee.id %>"
+            <%= employee.id === currentEmployee ? "selected" : "" %>
+          >
+            <%= employee.name %> (<%= employee.email %>)
+          </option>
+        <% }) %>
+      </select>
+
+      <% if (subjectLocked) { %>
+        <p class="hint" id="subject-help">
+          The employee is fixed once feedback is submitted.
+        </p>
+      <% } %>
+
+      <label for="title">Review title</label>
+      <input
+        id="title"
+        name="title"
+        value="<%= values.title || '' %>"
+        maxlength="100"
+        required
+      >
+
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        name="description"
+        rows="5"
+        maxlength="2000"
+        required
+      ><%= values.description || '' %></textarea>
+
+      <div class="actions">
+        <% if (review) { %>
+          <button class="button" type="submit">Save changes</button>
+        <% } else { %>
+          <button class="button" type="submit">Create review</button>
+        <% } %>
+
+        <a class="button secondary" href="/admin/reviews">Cancel</a>
+      </div>
+    </form>
+  <% } %>
+</section>
+
+<%- include("../partials/footer") %>

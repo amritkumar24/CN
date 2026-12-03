@@ -1,0 +1,72 @@
+<%- include("../partials/header") %>
+
+<div class="page-heading">
+  <h1><%= title %></h1>
+
+  <a class="button" href="/admin/employees/new">
+    Add employee
+  </a>
+</div>
+
+<section class="card table-card">
+  <div class="table-wrap">
+    <table aria-label="Employee accounts">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Role</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- Show each employee or admin account -->
+        <% employees.forEach((employee) => { %>
+          <tr>
+            <td><%= employee.name %></td>
+            <td><%= employee.email %></td>
+
+            <td>
+              <span class="status <%= employee.role %>">
+                <% if (employee.role === "admin") { %>
+                  Admin
+                <% } else { %>
+                  Employee
+                <% } %>
+              </span>
+            </td>
+
+            <td>
+              <div class="actions">
+                <a
+                  class="button secondary small"
+                  href="/admin/employees/<%= employee.id %>/edit"
+                >
+                  Edit
+                </a>
+
+                <!-- Only employee accounts can be removed -->
+                <% if (employee.role === "employee") { %>
+                  <form
+                    method="post"
+                    action="/admin/employees/<%= employee.id %>/remove"
+                    onsubmit="return confirm('Remove this employee account?')"
+                  >
+                    <%- include("../partials/token") %>
+
+                    <button class="button danger small" type="submit">
+                      Remove
+                    </button>
+                  </form>
+                <% } %>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<%- include("../partials/footer") %>

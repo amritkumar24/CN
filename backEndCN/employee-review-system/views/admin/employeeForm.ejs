@@ -1,0 +1,85 @@
+<%- include("../partials/header") %>
+
+<a class="back-link" href="/admin/employees">
+  Back to employees
+</a>
+
+<section class="card form-card">
+  <h1><%= title %></h1>
+
+  <!-- Use the edit route when an employee already exists -->
+  <%
+    let formAction = "/admin/employees/new";
+
+    if (employee) {
+      formAction = "/admin/employees/" + employee.id + "/edit";
+    }
+  %>
+
+  <form method="post" action="<%= formAction %>" class="form">
+    <%- include("../partials/token") %>
+
+    <label for="name">Full name</label>
+    <input
+      id="name"
+      name="name"
+      value="<%= account.name || '' %>"
+      maxlength="80"
+      required
+    >
+
+    <label for="email">Email address</label>
+    <input
+      id="email"
+      name="email"
+      type="email"
+      value="<%= account.email || '' %>"
+      maxlength="254"
+      required
+    >
+
+    <!-- Ask for a password when creating an account -->
+    <% if (!employee) { %>
+      <label for="password">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="new-password"
+        minlength="8"
+        aria-describedby="password-help"
+        required
+      >
+      <p id="password-help" class="hint">Use at least 8 characters.</p>
+    <% } %>
+
+    <label for="role">Role</label>
+
+    <!-- An admin can promote an employee to admin -->
+    <% if (employee && employee.role === "employee") { %>
+      <select id="role" name="role" aria-describedby="role-help">
+        <option value="employee">Employee</option>
+        <option value="admin">Admin</option>
+      </select>
+      <p id="role-help" class="hint">
+        Choose Admin to promote this account.
+      </p>
+    <% } else if (employee) { %>
+      <input id="role" value="Admin" readonly>
+    <% } else { %>
+      <input id="role" value="Employee" readonly>
+    <% } %>
+
+    <div class="actions">
+      <% if (employee) { %>
+        <button class="button" type="submit">Save changes</button>
+      <% } else { %>
+        <button class="button" type="submit">Add employee</button>
+      <% } %>
+
+      <a class="button secondary" href="/admin/employees">Cancel</a>
+    </div>
+  </form>
+</section>
+
+<%- include("../partials/footer") %>

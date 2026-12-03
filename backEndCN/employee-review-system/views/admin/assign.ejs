@@ -1,1 +1,79 @@
+<%- include("../partials/header") %>
 
+<a class="back-link" href="/admin/reviews">
+  Back to performance reviews
+</a>
+
+<section class="card form-card">
+  <h1><%= title %></h1>
+
+  <!-- Show the review title and the employee being reviewed -->
+  <p>
+    <strong><%= review.title %></strong>
+    ·
+    <% if (subject) { %>
+      <%= subject.name %>
+    <% } else { %>
+      Former employee
+    <% } %>
+  </p>
+
+  <% if (employees.length > 0) { %>
+    <form
+      method="post"
+      action="/admin/reviews/<%= review.id %>/assign"
+      class="form"
+    >
+      <%- include("../partials/token") %>
+
+      <fieldset>
+        <legend>Select reviewers</legend>
+
+        <!-- Show a checkbox for each available employee -->
+        <% employees.forEach((employee) => { %>
+          <label class="reviewer">
+            <input
+              type="checkbox"
+              name="reviewers"
+              value="<%= employee.id %>"
+              <%= assigned.has(employee.id) ? "checked" : "" %>
+              <%= completed.has(employee.id) ? "disabled" : "" %>
+            >
+
+            <span>
+              <strong><%= employee.name %></strong>
+
+              <span class="muted hint reviewer-email">
+                <%= employee.email %>
+              </span>
+
+              <% if (!employee.active) { %>
+                <span class="status">Removed</span>
+              <% } %>
+
+              <% if (completed.has(employee.id)) { %>
+                <span class="status completed">Completed</span>
+              <% } %>
+            </span>
+          </label>
+        <% }) %>
+      </fieldset>
+
+      <div class="actions">
+        <button class="button" type="submit">
+          Save assignments
+        </button>
+
+        <a class="button secondary" href="/admin/reviews">
+          Cancel
+        </a>
+      </div>
+    </form>
+  <% } else { %>
+    <p class="empty">
+      Add another employee before assigning this review.
+    </p>
+  <% } %>
+</section>
+
+<%- include("../partials/footer") %>

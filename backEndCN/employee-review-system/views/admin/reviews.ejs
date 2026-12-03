@@ -1,0 +1,127 @@
+<%- include("../partials/header") %>
+
+<div class="page-heading">
+  <h1><%= title %></h1>
+
+  <a class="button" href="/admin/reviews/new">
+    Create review
+  </a>
+</div>
+
+<section class="card table-card">
+
+  <!-- Show a message when there are no reviews -->
+  <% if (reviews.length === 0) { %>
+    <p class="empty">
+      No performance reviews yet. Create a review to get started.
+    </p>
+
+  <% } else { %>
+    <div class="table-wrap">
+      <table aria-label="Performance reviews">
+        <thead>
+          <tr>
+            <th scope="col">Review</th>
+            <th scope="col">Employee</th>
+            <th scope="col">Feedback</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <!-- Show each performance review -->
+          <% reviews.forEach((review) => { %>
+            <tr>
+              <td>
+                <strong><%= review.title %></strong>
+
+                <div class="muted hint">
+                  Created
+                  <%= review.createdAt.toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "short",
+                    year: "numeric"
+                  }) %>
+                </div>
+
+                <details>
+                  <summary>View details</summary>
+
+                  <p class="preserve-lines">
+                    <%= review.description %>
+                  </p>
+
+                  <!-- Show assigned reviewers -->
+                  <% if (review.assignedEmployees.length > 0) { %>
+                    <p><strong>Assigned to</strong></p>
+
+                    <ul>
+                      <% review.assignedEmployees.forEach((reviewer) => { %>
+                        <li>
+                          <%= reviewer.name %>
+
+                          <% if (!reviewer.active) { %>
+                            (removed)
+                          <% } %>
+                        </li>
+                      <% }) %>
+                    </ul>
+                  <% } %>
+
+                  <!-- Show feedback submitted for this review -->
+                  <% review.feedback.forEach((item) => { %>
+                    <p>
+                      <strong>
+                        <% if (item.reviewer) { %>
+                          <%= item.reviewer.name %>
+                        <% } else { %>
+                          Former reviewer
+                        <% } %>
+                      </strong>
+                    </p>
+
+                    <p class="preserve-lines"><%= item.text %></p>
+                  <% }) %>
+                </details>
+              </td>
+
+              <td>
+                <% if (review.employee) { %>
+                  <%= review.employee.name %>
+                <% } else { %>
+                  Former employee
+                <% } %>
+              </td>
+
+              <td>
+                <%= review.feedback.length %> of
+                <%= review.assignedEmployees.length %> submitted
+              </td>
+
+              <td>
+                <div class="actions">
+                  <a
+                    class="button secondary small"
+                    href="/admin/reviews/<%= review.id %>/edit"
+                  >
+                    Edit
+                  </a>
+
+                  <a
+                    class="button secondary small"
+                    href="/admin/reviews/<%= review.id %>/assign"
+                  >
+                    Assign
+                  </a>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+
+</section>
+
+<%- include("../partials/footer") %>

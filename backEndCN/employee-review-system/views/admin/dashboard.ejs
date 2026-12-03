@@ -1,0 +1,37 @@
+<%- include("../partials/header") %>
+
+<!-- Admin dashboard heading -->
+<div class="page-heading">
+  <div>
+    <h1><%= title %></h1>
+    <p class="muted">Welcome, <%= user.name %>.</p>
+  </div>
+</div>
+
+<div class="dashboard-grid">
+
+  <!-- Show the number of active employees -->
+  <section class="card">
+    <h2>Employees</h2>
+    <p class="count"><%= employeeCount %></p>
+    <p class="muted">Active employee accounts</p>
+
+    <a class="button" href="/admin/employees">
+      Manage employees
+    </a>
+  </section>
+
+  <!-- Show the number of performance reviews -->
+  <section class="card">
+    <h2>Performance Reviews</h2>
+    <p class="count"><%= reviewCount %></p>
+    <p class="muted">Reviews created</p>
+
+    <a class="button" href="/admin/reviews">
+      Manage reviews
+    </a>
+  </section>
+
+</div>
+
+<%- include("../partials/footer") %>

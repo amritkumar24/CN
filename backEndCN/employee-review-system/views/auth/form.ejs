@@ -1,0 +1,93 @@
+<%- include("../partials/header") %>
+
+<section class="card form-card auth-card">
+  <h1><%= title %></h1>
+
+  <% if (registering) { %>
+    <p class="muted">
+      Create an employee account to submit review feedback.
+    </p>
+  <% } %>
+
+  <!-- Choose the form action based on the page -->
+  <%
+    let formAction = "/login";
+
+    if (registering) {
+      formAction = "/register";
+    }
+  %>
+
+  <form method="post" action="<%= formAction %>" class="form">
+    <%- include("../partials/token") %>
+
+    <!-- Full name is needed when creating an account -->
+    <% if (registering) { %>
+      <label for="name">Full name</label>
+      <input
+        id="name"
+        name="name"
+        autocomplete="name"
+        value="<%= account.name || '' %>"
+        maxlength="80"
+        required
+      >
+    <% } %>
+
+    <label for="email">Email address</label>
+    <input
+      id="email"
+      name="email"
+      type="email"
+      autocomplete="username"
+      value="<%= account.email || '' %>"
+      maxlength="254"
+      required
+    >
+
+    <label for="password">Password</label>
+
+    <% if (registering) { %>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="new-password"
+        minlength="8"
+        aria-describedby="password-help"
+        required
+      >
+
+      <p id="password-help" class="hint">
+        Use at least 8 characters.
+      </p>
+    <% } else { %>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        required
+      >
+    <% } %>
+
+    <% if (registering) { %>
+      <button class="button" type="submit">Create account</button>
+    <% } else { %>
+      <button class="button" type="submit">Log in</button>
+    <% } %>
+  </form>
+
+  <!-- Link to the other authentication page -->
+  <% if (registering) { %>
+    <p class="form-note">
+      Already have an account? <a href="/login">Log in</a>
+    </p>
+  <% } else { %>
+    <p class="form-note">
+      Need an employee account? <a href="/register">Register</a>
+    </p>
+  <% } %>
+</section>
+
+<%- include("../partials/footer") %>

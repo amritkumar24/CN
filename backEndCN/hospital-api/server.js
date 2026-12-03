@@ -57,7 +57,7 @@ async function start() {
     throw new Error("Could not connect to MongoDB or prepare its indexes. Check MongoDB and MONGODB_URI.");
   }
 
-  const server = app.listen(port, "127.0.0.1", () => {
+  const server = app.listen(port, "0.0.0.0", () => {
     console.log("Hospital API is running at http://127.0.0.1:" + port);
   });
   server.on("error", (error) => {

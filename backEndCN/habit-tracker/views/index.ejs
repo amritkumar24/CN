@@ -1,0 +1,35 @@
+<%- include("partials/header", { title }) %>
+
+<!-- Page heading and link to add a habit -->
+<div class="page-heading">
+    <h1>Your habits</h1>
+    <a class="button" href="/habits/add">Add Habit</a>
+</div>
+
+<% if (habits.length === 0) { %>
+
+    <!-- Show a message when there are no habits -->
+    <section class="card empty-state">
+        <h2>What habit would you like to build?</h2>
+        <p>Add your first habit to start tracking it day by day.</p>
+    </section>
+
+<% } else { %>
+
+    <!-- Show all saved habits -->
+    <ul class="habit-list">
+        <% for (const habit of habits) { %>
+            <li class="card habit-card">
+                <h2><%= habit.name %></h2>
+
+                <a class="button button-secondary" href="/habits/<%= habit._id %>">
+                    View 7 days
+                    <span class="visually-hidden"> for <%= habit.name %></span>
+                </a>
+            </li>
+        <% } %>
+    </ul>
+
+<% } %>
+
+<%- include("partials/footer") %>

@@ -1,0 +1,32 @@
+<%- include("partials/header", { title }) %>
+
+<!-- Link back to the home page -->
+<a class="back-link" href="/">&larr; Back to habits</a>
+
+<h1>Add a habit</h1>
+
+<!-- Form for adding a new habit -->
+<form action="/habits" method="post" class="card add-form">
+    <label for="name">Habit name</label>
+
+    <!-- Show an error if the habit name is empty -->
+    <% if (error) { %>
+        <p class="form-error" id="name-error"><%= error %></p>
+    <% } %>
+
+    <input
+        id="name"
+        name="name"
+        type="text"
+        placeholder="e.g. Reading Books"
+        required
+        <% if (error) { %>
+            aria-invalid="true"
+            aria-describedby="name-error"
+        <% } %>
+    >
+
+    <button class="button" type="submit">Add Habit</button>
+</form>
+
+<%- include("partials/footer") %>

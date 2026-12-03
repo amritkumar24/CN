@@ -1,0 +1,73 @@
+<%- include("partials/header", { title }) %>
+
+<!-- Link back to all habits -->
+<a class="back-link" href="/">&larr; Back to habits</a>
+
+<!-- Show the habit name -->
+<h1><%= habit.name %></h1>
+<p class="page-description">
+    Update your status for any of the past seven days, including today.
+</p>
+
+<!-- Show each day and its current status -->
+<ul class="day-list" aria-label="Seven-day history">
+    <% for (const day of days) { %>
+        <li class="card day-card">
+
+            <!-- Show the day and date -->
+            <div>
+                <h2>
+                    <%= day.dayName %>
+
+                    <% if (day.label) { %>
+                        <span class="day-label"><%= day.label %></span>
+                    <% } %>
+                </h2>
+
+                <time datetime="<%= day.date %>">
+                    <%= day.dateLabel %>
+                </time>
+            </div>
+
+            <!-- Show the current status with its color -->
+            <span class="status status-<%= day.status.toLowerCase().replace(' ', '-') %>">
+                <span class="visually-hidden">Current status:</span>
+                <%= day.status %>
+            </span>
+
+            <!-- Form for changing the status -->
+            <form
+                class="status-form"
+                action="/habits/<%= habit._id %>/status"
+                method="post"
+            >
+                <input type="hidden" name="date" value="<%= day.date %>">
+
+                <label class="visually-hidden" for="status-<%= day.date %>">
+                    Status for <%= day.dateLabel %>
+                </label>
+
+                <select name="status" id="status-<%= day.date %>">
+                    <% for (const status of statuses) { %>
+                        <option
+                            value="<%= status %>"
+                            <%= status === day.status ? "selected" : "" %>
+                        >
+                            <%= status %>
+                        </option>
+                    <% } %>
+                </select>
+
+                <button
+                    class="button button-secondary"
+                    type="submit"
+                    aria-label="Save status for <%= day.dateLabel %>"
+                >
+                    Save
+                </button>
+            </form>
+        </li>
+    <% } %>
+</ul>
+
+<%- include("partials/footer") %>

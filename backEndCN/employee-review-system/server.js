@@ -34,7 +34,7 @@ async function start() {
   const app = createApp(sessionSecret);
 
   // Start the application on the local computer.
-  const server = app.listen(Number(port), "127.0.0.1", () => {
+  const server = app.listen(Number(port), "0.0.0.0", () => {
     console.log(
       "Employee Review System is running at http://127.0.0.1:" + port
     );

@@ -1,0 +1,346 @@
+/* Basic page styling */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #eeeeee;
+  color: #222222;
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 21px;
+}
+
+a {
+  color: blue;
+}
+
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: auto;
+}
+
+/* Navigation bar */
+.site-header {
+  background-color: white;
+  border-bottom: 1px solid #aaaaaa;
+}
+
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+}
+
+.brand {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.nav-links form,
+.actions form {
+  margin: 0;
+}
+
+/* Main content and footer */
+.page {
+  min-height: 70vh;
+  padding: 20px 0;
+}
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.site-footer {
+  padding: 15px 0;
+  border-top: 1px solid #aaaaaa;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+/* Cards */
+.card {
+  background-color: white;
+  border: 1px solid #cccccc;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+
+.count {
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.muted,
+.hint,
+.empty {
+  color: #555555;
+}
+
+.hint {
+  font-size: 14px;
+}
+
+.form-card {
+  max-width: 650px;
+}
+
+.auth-card {
+  max-width: 400px;
+  margin: 20px auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+/* Forms */
+.form {
+  display: grid;
+  margin-top: 15px;
+}
+
+.form label {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 12px;
+  border: 1px solid #999999;
+  font: inherit;
+}
+
+input[readonly],
+select:disabled {
+  background-color: #eeeeee;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.form .hint {
+  margin-top: -5px;
+}
+
+.form .button {
+  justify-self: start;
+}
+
+.form-note {
+  margin-top: 15px;
+}
+
+/* Buttons */
+.button {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid #003f8a;
+  background-color: #0055aa;
+  color: white;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #003f8a;
+}
+
+.button.secondary {
+  background-color: #eeeeee;
+  border: 1px solid #999999;
+  color: black;
+}
+
+.button.danger {
+  background-color: #cc3333;
+  border: 1px solid #aa0000;
+  color: white;
+}
+
+.button.small {
+  padding: 5px 8px;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Success and error messages */
+.message {
+  padding: 10px;
+  border: 1px solid;
+}
+
+.message.success {
+  color: #145a20;
+  background-color: #e5f5e7;
+  border-color: #80b58a;
+}
+
+.message.error {
+  color: #8b0000;
+  background-color: #ffeaea;
+  border-color: #cc8888;
+}
+
+/* Tables */
+.table-card {
+  padding: 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 10px;
+  border: 1px solid #cccccc;
+  vertical-align: top;
+}
+
+th {
+  background-color: #dddddd;
+}
+
+.empty {
+  padding: 15px;
+}
+
+.form-card .empty {
+  padding: 0;
+}
+
+details {
+  margin-top: 5px;
+}
+
+summary {
+  color: blue;
+  cursor: pointer;
+}
+
+/* Review status */
+.status {
+  display: inline-block;
+  padding: 3px 6px;
+  background-color: #eeeeee;
+  font-size: 14px;
+}
+
+.status.admin {
+  background-color: #dce8ff;
+}
+
+.status.pending {
+  background-color: #fff0bd;
+}
+
+.status.completed {
+  background-color: #d9f2df;
+}
+
+/* Reviewer selection and feedback */
+fieldset {
+  margin-bottom: 15px;
+  border: 1px solid #aaaaaa;
+}
+
+legend {
+  font-weight: bold;
+}
+
+.form .reviewer {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.reviewer input {
+  margin-top: 5px;
+}
+
+.form .reviewer-email {
+  display: block;
+  font-weight: normal;
+}
+
+.preserve-lines {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.review-description {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #cccccc;
+}
+
+.feedback-heading {
+  margin-top: 15px;
+}
+
+/* Adjust the layout on smaller screens */
+@media (max-width: 640px) {
+  .nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  th,
+  td {
+    padding: 8px;
+  }
+}

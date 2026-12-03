@@ -1,0 +1,76 @@
+<%- include("../partials/header") %>
+
+<div class="page-heading">
+  <h1><%= title %></h1>
+</div>
+
+<section class="card table-card">
+
+  <!-- Show a message when no reviews are assigned -->
+  <% if (assignments.length === 0) { %>
+    <p class="empty">You have no assigned reviews yet.</p>
+
+  <% } else { %>
+    <div class="table-wrap">
+      <table aria-label="Your assigned reviews">
+        <thead>
+          <tr>
+            <th scope="col">Review</th>
+            <th scope="col">Employee</th>
+            <th scope="col">Status</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <!-- Show each assigned review -->
+          <% assignments.forEach((assignment) => { %>
+            <%
+              const review = assignment.review;
+              const completed = assignment.completed;
+            %>
+
+            <tr>
+              <td>
+                <strong><%= review.title %></strong>
+              </td>
+
+              <td>
+                <% if (review.employee) { %>
+                  <%= review.employee.name %>
+                <% } else { %>
+                  Former employee
+                <% } %>
+              </td>
+
+              <td>
+                <% if (completed) { %>
+                  <span class="status completed">Completed</span>
+                <% } else { %>
+                  <span class="status pending">Pending</span>
+                <% } %>
+              </td>
+
+              <td>
+                <!-- Change the link text based on the review status -->
+                <a
+                  class="button secondary small"
+                  href="/employee/reviews/<%= review.id %>"
+                >
+                  <% if (completed) { %>
+                    View feedback
+                  <% } else { %>
+                    Open review
+                  <% } %>
+                </a>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+
+</section>
+
+<%- include("../partials/footer") %>

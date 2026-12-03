@@ -1,0 +1,62 @@
+<%- include("../partials/header") %>
+
+<a class="back-link" href="/employee/reviews">
+  Back to assigned reviews
+</a>
+
+<section class="card form-card">
+  <!-- Show the review details -->
+  <h1><%= review.title %></h1>
+
+  <p class="muted">
+    Review for
+    <strong>
+      <% if (review.employee) { %>
+        <%= review.employee.name %>
+      <% } else { %>
+        Former employee
+      <% } %>
+    </strong>
+  </p>
+
+  <p class="review-description preserve-lines"><%= review.description %></p>
+
+  <% if (feedback) { %>
+    <!-- Show feedback that has already been submitted -->
+    <span class="status completed">Completed</span>
+
+    <h2 class="feedback-heading">Your Feedback</h2>
+    <p class="preserve-lines"><%= feedback.text %></p>
+
+  <% } else { %>
+    <!-- Show the form when feedback is still pending -->
+    <form
+      method="post"
+      action="/employee/reviews/<%= review.id %>"
+      class="form"
+    >
+      <%- include("../partials/token") %>
+
+      <label for="feedback">Your feedback</label>
+      <textarea
+        id="feedback"
+        name="feedback"
+        rows="6"
+        maxlength="2000"
+        required
+      ><%= text %></textarea>
+
+      <div class="actions">
+        <button class="button" type="submit">
+          Submit feedback
+        </button>
+
+        <a class="button secondary" href="/employee/reviews">
+          Cancel
+        </a>
+      </div>
+    </form>
+  <% } %>
+</section>
+
+<%- include("../partials/footer") %>

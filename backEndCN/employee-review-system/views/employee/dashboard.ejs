@@ -1,1 +1,29 @@
+<%- include("../partials/header") %>
 
+<!-- Employee dashboard heading -->
+<div class="page-heading">
+  <div>
+    <h1><%= title %></h1>
+    <p class="muted">Welcome, <%= user.name %>.</p>
+  </div>
+
+  <a class="button" href="/employee/reviews">
+    View assigned reviews
+  </a>
+</div>
+
+<div class="dashboard-grid">
+  <!-- Show the number of reviews waiting for feedback -->
+  <section class="card">
+    <h2>Pending Feedback</h2>
+    <p class="count"><%= pending %></p>
+  </section>
+
+  <!-- Show the number of completed reviews -->
+  <section class="card">
+    <h2>Completed Reviews</h2>
+    <p class="count"><%= completed %></p>
+  </section>
+</div>
+
+<%- include("../partials/footer") %>

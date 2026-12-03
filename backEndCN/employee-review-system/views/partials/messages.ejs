@@ -1,0 +1,7 @@
+<% if (typeof message !== "undefined" && message) { %>
+  <p class="message <%= message.type %>" role="status"><%= message.text %></p>
+<% } %>
+<% if (pageError) { %>
+  <p class="message error" role="alert"><%= pageError %></p>
+<% } %>
+

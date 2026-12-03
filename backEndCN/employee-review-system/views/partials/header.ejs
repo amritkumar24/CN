@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title><%= title %> | Employee Review System</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <!-- Main navigation bar -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="/">Employee Review System</a>
+
+      <div class="nav-links">
+        <% if (user) { %>
+
+          <!-- Show links based on the user's role -->
+          <% if (user.role === "admin") { %>
+            <a href="/admin">Dashboard</a>
+            <a href="/admin/employees">Employees</a>
+            <a href="/admin/reviews">Performance Reviews</a>
+            <a href="/employee/reviews">My Reviews</a>
+          <% } else { %>
+            <a href="/employee">Dashboard</a>
+            <a href="/employee/reviews">Assigned Reviews</a>
+          <% } %>
+
+          <!-- Log out the current user -->
+          <form method="post" action="/logout">
+            <%- include("token") %>
+
+            <button class="button secondary small" type="submit">
+              Log out
+            </button>
+          </form>
+
+        <% } else { %>
+          <!-- Links for visitors who are not logged in -->
+          <a href="/login">Log in</a>
+          <a href="/register">Register</a>
+        <% } %>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container page">
+    <!-- Show success or error messages -->
+    <%- include("messages", {
+      pageError: typeof error === "undefined" ? "" : error
+    }) %>
